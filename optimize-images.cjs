@@ -4,6 +4,8 @@ const os = require('os');
 const path = require('path');
 
 const root = __dirname;
+const config = JSON.parse(fs.readFileSync(path.join(root, 'data', 'site-config.json'), 'utf8').replace(/^\uFEFF/, ''));
+const basePath = `/${String(config.basePath || '').replace(/^\/+|\/+$/g, '')}`.replace(/^\/$/, '');
 const port = 9234;
 const chromePath = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const profile = path.join(os.tmpdir(), 'benomar-image-encode');
@@ -46,7 +48,7 @@ async function run() {
   });
   await call('Page.enable');
   await call('Runtime.enable');
-  await call('Page.navigate', { url: 'http://127.0.0.1:8765/fr/' });
+  await call('Page.navigate', { url: `http://127.0.0.1:8765${basePath}/fr/` });
   await pause(350);
 
   const images = [
@@ -57,7 +59,7 @@ async function run() {
     ['logo-benomar.jpeg', 'logo-benomar-500.webp', 0.85, 500]
   ];
   for (const [source, output, quality, maxWidth] of images) {
-    const expression = `(async()=>{const img=new Image();img.src='/assets/${source}';await img.decode();const scale=Math.min(1,${maxWidth}/img.naturalWidth);const canvas=document.createElement('canvas');canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',${quality}));const reader=new FileReader();return await new Promise((resolve,reject)=>{reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)})})()`;
+    const expression = `(async()=>{const img=new Image();img.src='${basePath}/assets/${source}';await img.decode();const scale=Math.min(1,${maxWidth}/img.naturalWidth);const canvas=document.createElement('canvas');canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',${quality}));const reader=new FileReader();return await new Promise((resolve,reject)=>{reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)})})()`;
     const result = await call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
     const url = result.result.value;
     if (!url.startsWith('data:image/webp;base64,')) throw new Error(`WebP encoding failed for ${source}`);

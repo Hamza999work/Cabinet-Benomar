@@ -1,6 +1,7 @@
 ﻿{
     "name":  "CABINET BENOMAR – AVOCATS",
     "domain":  "",
+    "basePath":  "/Cabinet-Benomar",
     "location":  {
                      "city":  "Oujda",
                      "country":  "Maroc"

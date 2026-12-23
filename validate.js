@@ -6,7 +6,9 @@ const config=JSON.parse(read('data/site-config.json')),copy=JSON.parse(read('dat
 const lawyers=JSON.parse(read('data/lawyers.json')).lawyers,members=JSON.parse(read('data/team.json')).members;
 const areaDescriptions=JSON.parse(read('data/practice-area-descriptions.json'));
 const origin=(config.domain||'').replace(/\/+$/,''),domainConfigured=/^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(origin);
+const basePath=`/${String(config.basePath||'').replace(/^\/+|\/+$/g,'')}`.replace(/^\/$/,'');
 const esc=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const exactFile=relative=>{let current=root;for(const part of relative.split(/[\\/]/).filter(Boolean)){if(!fs.existsSync(current)||!fs.statSync(current).isDirectory())return false;const exact=fs.readdirSync(current).find(name=>name===part);if(!exact)return false;current=path.join(current,exact)}return fs.existsSync(current)&&fs.statSync(current).isFile()};
 
 for(const lang of langs){
   const file=`${lang}/index.html`;
@@ -14,17 +16,18 @@ for(const lang of langs){
   const html=read(file),t=copy[lang];
   const title=html.match(/<title>(.*?)<\/title>/i)?.[1],description=html.match(/<meta name="description" content="([^"]*)"/i)?.[1];
   titles.push(title);descriptions.push(description);
-  if(!html.includes(`<html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}">`))errors.push(`language or direction: ${lang}`);
+  if(!html.includes(`<html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}" data-base-path="${basePath}">`))errors.push(`language, direction, or project base path: ${lang}`);
   if((html.match(/<h1\b/gi)||[]).length!==1)errors.push(`one H1 required: ${lang}`);
   for(const id of ids)if(!html.includes(`id="${id}"`))errors.push(`missing section #${id}: ${lang}`);
   if(!title||!description)errors.push(`title or meta description missing: ${lang}`);
   for(const metadata of ['property="og:title"','property="og:description"','name="twitter:title"','name="twitter:description"','name="twitter:card"'])if(!html.includes(metadata))errors.push(`social metadata ${metadata}: ${lang}`);
-  if(domainConfigured){if(!html.includes(`<link rel="canonical" href="${origin}/${lang}/">`))errors.push(`canonical: ${lang}`);for(const other of langs)if(!html.includes(`hreflang="${other}" href="${origin}/${other}/"`))errors.push(`hreflang ${other}: ${lang}`)}else if(/\[DOMAINE-A-CONFIGURER\]|<link rel="canonical"|hreflang=/.test(html))errors.push(`domain metadata placeholder: ${lang}`);
+  if(domainConfigured){if(!html.includes(`<link rel="canonical" href="${origin}${basePath}/${lang}/">`))errors.push(`canonical: ${lang}`);for(const other of langs)if(!html.includes(`hreflang="${other}" href="${origin}${basePath}/${other}/"`))errors.push(`hreflang ${other}: ${lang}`)}else if(/\[DOMAINE-A-CONFIGURER\]|<link rel="canonical"|hreflang=/.test(html))errors.push(`domain metadata placeholder: ${lang}`);
   if(!html.includes('content="noindex,nofollow"'))errors.push(`index gate must stay closed: ${lang}`);
   if(!html.includes('fetchpriority="high"')||!html.includes(`alt="${t.officeAlt}"`))errors.push(`hero priority/alternative: ${lang}`);
   if(!html.includes('name="twitter:title"')||html.includes('name="twitter:image"')&&!domainConfigured)errors.push(`social domain gating: ${lang}`);
   for(const match of html.matchAll(/<img\b([^>]*)>/gi)){if(!/\balt="[^"]+"/.test(match[1]))errors.push(`image alt: ${lang}`);if(!/\bwidth="\d+"/.test(match[1])||!/\bheight="\d+"/.test(match[1]))errors.push(`image dimensions: ${lang}`)}
-  for(const match of html.matchAll(/srcset="([^"]+)"/g))for(const candidate of match[1].split(',')){const asset=candidate.trim().split(/\s+/)[0];if(!fs.existsSync(path.join(root,asset.slice(1))))errors.push(`responsive image missing ${asset}: ${lang}`)}
+  for(const match of html.matchAll(/srcset="([^"]+)"/g))for(const candidate of match[1].split(',')){const asset=candidate.trim().split(/\s+/)[0],relative=basePath&&asset.startsWith(`${basePath}/`)?asset.slice(basePath.length+1):asset.replace(/^\//,'');if(!exactFile(relative))errors.push(`responsive image missing or case mismatch ${asset}: ${lang}`)}
+  for(const match of html.matchAll(/\b(?:href|src)="(\/[^"#?]+)(?:\?[^"#]*)?"/g)){const url=match[1];if(basePath&&!url.startsWith(`${basePath}/`))errors.push(`local URL missing base path ${url}: ${lang}`);const relative=basePath&&url.startsWith(`${basePath}/`)?url.slice(basePath.length+1):url.replace(/^\//,'');if(relative&&!exactFile(relative))errors.push(`local resource missing or case mismatch ${url}: ${lang}`)}
   for(const match of html.matchAll(/href="#([a-z-]+)"/g))if(!ids.includes(match[1]))errors.push(`broken anchor #${match[1]}: ${lang}`);
   if(html.includes('<select data-lang'))errors.push(`native locale select remains: ${lang}`);
   for(const other of langs)if(!html.includes(`data-language="${other}"`))errors.push(`language option ${other}: ${lang}`);
@@ -70,7 +73,9 @@ if(config.contact.emailConfirmed!==true||config.contact.callbackFormEnabled!==tr
 if(!config.contact.phoneHref.endsWith('212536704872'))errors.push('official telephone href');
 if(!config.contact.whatsappHref.endsWith('212662079170'))errors.push('official WhatsApp destination');
 if(config.professionalPublicationAuthorized!==false)errors.push('professional publication gate must remain closed');
-if(!read('404.html').includes('location.replace(home'))errors.push('GitHub Pages 404 redirect fallback');
+if(!read('404.html').includes(`const base='${basePath}'`))errors.push('GitHub Pages 404 project base path');
+if(!read('index.html').includes(`url=${basePath}/fr/`))errors.push('root language redirect project base path');
+if(!read('404.template.html').includes('__BASE_PATH__'))errors.push('GitHub Pages 404 source template missing');
 if(!read('_redirects').includes('/* /fr/ 302')||!read('_redirects').includes('/ar/* /ar/ 302'))errors.push('static host language redirects');
-console.log(`One-page HTML: ${langs.length}; sections per page: ${ids.length}; accessible areas: 6; callback: enabled (no backend); domain: ${domainConfigured?'configured':'not configured'}; publication authorized: false; errors: ${errors.length}`);
+console.log(`One-page HTML: ${langs.length}; sections per page: ${ids.length}; base path: ${basePath||'/'}; accessible areas: 6; callback: enabled (no backend); domain: ${domainConfigured?'configured':'not configured'}; publication authorized: false; errors: ${errors.length}`);
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1}else console.log('Language content, routes, contact, form, map, SEO gate, structured data, images and accessibility checks passed.');

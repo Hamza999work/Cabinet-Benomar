@@ -24,7 +24,8 @@
     else if(event.key==='Home')next=0;else if(event.key==='End')next=languageButtons.length-1;else return;
     event.preventDefault();languageButtons[next].focus();
   });
-  languageButtons.forEach(button=>button.addEventListener('click',()=>{const section=location.hash.slice(1)||'accueil';location.href=`/${button.dataset.language}/#${section}`}));
+  const basePath=(document.documentElement.dataset.basePath||'').replace(/\/$/,'');
+  languageButtons.forEach(button=>button.addEventListener('click',()=>{const section=location.hash.slice(1)||'accueil';location.href=`${basePath}/${button.dataset.language}/#${section}`}));
   document.addEventListener('pointerdown',event=>{if(!event.target.closest('.language-switcher'))closeLanguages(false)});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!languageOptions?.hidden)closeLanguages(true)});
   const header=document.querySelector('[data-site-header]');
