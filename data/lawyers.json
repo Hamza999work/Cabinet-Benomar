@@ -1,0 +1,119 @@
+﻿{
+    "lawyers":  [
+                    {
+                        "id":  "samir-benomar",
+                        "name":  "Samir Benomar",
+                        "title":  {
+                                      "fr":  "Avocat agréé auprès de la Cour de cassation",
+                                      "en":  "Lawyer admitted to plead before the Court of Cassation",
+                                      "ar":  "محام مقبول للترافع أمام محكمة النقض"
+                                  },
+                        "portrait":  "/assets/samir-benomar.webp",
+                        "altKey":  "samirAlt",
+                        "education":  {
+                                          "fr":  [
+                                                     "Licence en droit privé"
+                                                 ],
+                                          "en":  [
+                                                     "Bachelor’s degree in private law"
+                                                 ],
+                                          "ar":  [
+                                                     "إجازة في القانون الخاص"
+                                                 ]
+                                      },
+                        "career":  {
+                                       "fr":  [
+                                                  "Début du stage : 1985",
+                                                  "Avocat titulaire depuis 1988"
+                                              ],
+                                       "en":  [
+                                                  "Began legal traineeship in 1985",
+                                                  "Admitted as a full lawyer in 1988"
+                                              ],
+                                       "ar":  [
+                                                  "بداية فترة التدريب: 1985",
+                                                  "محام رسمي منذ 1988"
+                                              ]
+                                   },
+                        "areas":  {
+                                      "fr":  [
+                                                 "Droit des affaires et des sociétés",
+                                                 "Contentieux bancaire",
+                                                 "Droit du travail",
+                                                 "Droit administratif",
+                                                 "Droit civil",
+                                                 "Droit de la famille et des successions"
+                                             ],
+                                      "en":  [
+                                                 "Business and company law",
+                                                 "Banking litigation",
+                                                 "Employment law",
+                                                 "Administrative law",
+                                                 "Civil law",
+                                                 "Family and succession law"
+                                             ],
+                                      "ar":  [
+                                                 "قانون الأعمال والشركات",
+                                                 "المنازعات البنكية",
+                                                 "قانون الشغل",
+                                                 "القانون الإداري",
+                                                 "القانون المدني",
+                                                 "قانون الأسرة والإرث"
+                                             ]
+                                  }
+                    },
+                    {
+                        "id":  "yousra-benomar",
+                        "name":  "Yousra Benomar",
+                        "title":  {
+                                      "fr":  "Avocate",
+                                      "en":  "Lawyer",
+                                      "ar":  "محامية"
+                                  },
+                        "portrait":  "/assets/yousra-benomar.webp",
+                        "altKey":  "yousraAlt",
+                        "education":  {
+                                          "fr":  [
+                                                     "Licence en droit privé, langue française",
+                                                     "Master en droit des affaires"
+                                                 ],
+                                          "en":  [
+                                                     "Bachelor’s degree in private law, French track",
+                                                     "Master’s degree in business law"
+                                                 ],
+                                          "ar":  [
+                                                     "إجازة في القانون الخاص، مسلك اللغة الفرنسية",
+                                                     "ماستر في قانون الأعمال"
+                                                 ]
+                                      },
+                        "career":  {
+                                       "fr":  [
+                                                  "Début du stage : 2016",
+                                                  "Avocate titulaire depuis 2019",
+                                                  "Arbitre agréée auprès du ministère de la Justice depuis 2025"
+                                              ],
+                                       "en":  [
+                                                  "Began legal traineeship in 2016",
+                                                  "Admitted as a full lawyer in 2019",
+                                                  "Accredited arbitrator with the Ministry of Justice since 2025"
+                                              ],
+                                       "ar":  [
+                                                  "بداية فترة التدريب: 2016",
+                                                  "محامية رسمية منذ 2019",
+                                                  "محكّمة معتمدة لدى وزارة العدل منذ 2025"
+                                              ]
+                                   },
+                        "areas":  {
+                                      "fr":  [
+
+                                             ],
+                                      "en":  [
+
+                                             ],
+                                      "ar":  [
+
+                                             ]
+                                  }
+                    }
+                ]
+}

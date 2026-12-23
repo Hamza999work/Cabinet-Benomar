@@ -1,0 +1,38 @@
+﻿{
+    "name":  "CABINET BENOMAR – AVOCATS",
+    "domain":  "",
+    "location":  {
+                     "city":  "Oujda",
+                     "country":  "Maroc"
+                 },
+    "contact":  {
+                    "address":  "Bd Al Mourabitine, Résidence Al Mourabitine, 4ème étage, Oujda, Maroc",
+                    "phoneDisplay":  "05 36 70 48 72",
+                    "phoneHref":  "tel:+212536704872",
+                    "email":  "y.benomar@avocatoujda.ma",
+                    "emailConfirmed":  true,
+                    "whatsappDisplay":  "06 62 07 91 70",
+                    "whatsappHref":  "https://wa.me/212662079170",
+                    "googleMapsUrl":  "https://www.google.com/maps/search/?api=1&query=Bd%20Al%20Mourabitine%2C%20R%C3%A9sidence%20Al%20Mourabitine%2C%204%C3%A8me%20%C3%A9tage%2C%20Oujda%2C%20Maroc",
+                    "googleMapsEmbedUrl":  "https://www.google.com/maps?q=Bd%20Al%20Mourabitine%2C%20R%C3%A9sidence%20Al%20Mourabitine%2C%204%C3%A8me%20%C3%A9tage%2C%20Oujda%2C%20Maroc&output=embed",
+                    "callbackFormEnabled":  true,
+                    "businessHours":  {
+                        "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                        "opens": "09:30",
+                        "closes": "18:00"
+                    },
+                    "callbackSlots":  [
+                        {"id":"morning","fr":"Matin","en":"Morning","ar":"صباحاً"},
+                        {"id":"afternoon","fr":"Après-midi","en":"Afternoon","ar":"بعد الظهر"},
+                        {"id":"any","fr":"Indifférent","en":"No preference","ar":"لا تفضيل"}
+                    ]
+                },
+    "assets":  {
+    "logo":  "/assets/logo-benomar-transparent.png",
+                   "office":  "/assets/cabinet-bureau.webp",
+                   "meeting":  "/assets/cabinet-reunion.webp",
+                   "samir":  "/assets/samir-benomar.webp",
+                   "yousra":  "/assets/yousra-benomar.webp"
+               },
+    "professionalPublicationAuthorized":  false
+}
