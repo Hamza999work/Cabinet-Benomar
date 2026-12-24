@@ -38,7 +38,7 @@ for(const lang of langs){
   if(!html.includes('image.decode().catch(()=>{})')||!html.includes('document.fonts?.ready')||!html.includes('4500')||!html.includes('5000'))errors.push(`preloader resource/error timeout handling: ${lang}`);
   if(!html.includes('aria-controls="primary-navigation"'))errors.push(`mobile menu controls: ${lang}`);
   if(/mentions-legales|confidentialite|legal-section|privacy-section/i.test(html))errors.push(`removed legal/privacy sections remain: ${lang}`);
-  for(const member of members){if(!html.includes(member.name)||!html.includes(`${t.since} ${member.since}`))errors.push(`team content ${member.name}: ${lang}`)}
+  for(const member of members){if(!html.includes(member.name)||!html.includes(member.role[lang])||!html.includes(`${t.since} ${member.since}`))errors.push(`team content ${member.name}: ${lang}`)}
   for(const lawyer of lawyers){if(!html.includes(lawyer.portrait))errors.push(`portrait ${lawyer.id}: ${lang}`);if(lawyer.id==='samir-benomar'&&!html.includes(lang==='fr'?'Maître Samir Benomar':lang==='en'?'Lawyer Samir Benomar':'الأستاذ Samir Benomar'))errors.push(`professional title Samir: ${lang}`)}
   for(const lawyer of lawyers)for(const title of lawyer.areas[lang])if(!html.includes(title))errors.push(`lawyer profile area ${title}: ${lang}`);
   const yousraArticle=html.match(/<article class="lawyer reverse" id="yousra-benomar">([\s\S]*?)<\/article>/)?.[1]||'';

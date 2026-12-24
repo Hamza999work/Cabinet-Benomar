@@ -1,7 +1,7 @@
 ﻿{
   "members": [
-    {"name":"Yassine El Asri","role":{"fr":"Collaborateur","en":"Associate","ar":"متعاون"},"since":2026},
-    {"name":"Ahmed Salhi","role":{"fr":"Stagiaire","en":"Trainee","ar":"متدرب"},"since":2024},
+    {"name":"Yassine El Asri","role":{"fr":"Avocat collaborateur","en":"Associate lawyer","ar":"محامٍ متعاون"},"since":2026},
+    {"name":"Ahmed Salhi","role":{"fr":"Avocat stagiaire","en":"Trainee lawyer","ar":"محامٍ متدرب"},"since":2024},
     {"name":"Amina Ouabed","role":{"fr":"Secrétariat","en":"Secretariat","ar":"الأمانة"},"since":2005},
     {"name":"Nawal Ghabour","role":{"fr":"Secrétariat","en":"Secretariat","ar":"الأمانة"},"since":2026}
   ]
