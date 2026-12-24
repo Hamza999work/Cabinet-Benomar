@@ -40,18 +40,19 @@ for(const lang of langs){
   if(/mentions-legales|confidentialite|legal-section|privacy-section/i.test(html))errors.push(`removed legal/privacy sections remain: ${lang}`);
   for(const member of members){if(!html.includes(member.name)||!html.includes(`${t.since} ${member.since}`))errors.push(`team content ${member.name}: ${lang}`)}
   for(const lawyer of lawyers){if(!html.includes(lawyer.portrait))errors.push(`portrait ${lawyer.id}: ${lang}`);if(lawyer.id==='samir-benomar'&&!html.includes(lang==='fr'?'Maître Samir Benomar':lang==='en'?'Lawyer Samir Benomar':'الأستاذ Samir Benomar'))errors.push(`professional title Samir: ${lang}`)}
-  for(const area of lawyers[0].areas[lang])if(!html.includes(`>${area}</span>`))errors.push(`communicated area ${area}: ${lang}`);
-  if((html.match(/class="area-trigger"/g)||[]).length!==6||!html.includes('aria-expanded="false"'))errors.push(`six accessible area accordions: ${lang}`);
-  for(const area of areaDescriptions)if(!html.includes(area[lang]))errors.push(`area description missing: ${lang}`);
-  if(lawyers[1].areas[lang].some(area=>html.includes(area)))errors.push(`area assigned to Yousra: ${lang}`);
+  for(const lawyer of lawyers)for(const title of lawyer.areas[lang])if(!html.includes(`>${title}</span>`))errors.push(`communicated area ${title}: ${lang}`);
+  if((html.match(/class="area-trigger"/g)||[]).length!==8||!html.includes('aria-expanded="false"'))errors.push(`eight accessible area accordions: ${lang}`);
+  for(const area of areaDescriptions)if(!html.includes(area.title[lang])||!html.includes(area[lang]))errors.push(`area description missing: ${area.id}: ${lang}`);
+  if((html.match(/class="practice-group"/g)||[]).length!==2)errors.push(`lawyer area groups: ${lang}`);
   if(!html.includes(config.contact.address)||!html.includes(config.contact.phoneDisplay)||!html.includes(config.contact.phoneHref))errors.push(`contact details: ${lang}`);
   if(!html.includes(`href="mailto:${config.contact.email}"`)||!html.includes(config.contact.email))errors.push(`confirmed email: ${lang}`);
   if(!html.includes(`data-whatsapp-phone="${config.contact.whatsappHref.replace(/\D/g,'')}"`))errors.push(`WhatsApp form recipient: ${lang}`);
   if(!html.includes(t.hoursValue))errors.push(`opening hours: ${lang}`);
-  if(!html.includes(`src="${config.contact.googleMapsEmbedUrl.replace(/&/g,'&amp;')}"`)||!html.includes(`href="${config.contact.googleMapsUrl.replace(/&/g,'&amp;')}"`)||!html.includes(`title="${t.mapTitle}"`))errors.push(`Google Maps link/embed/title: ${lang}`);
+  if(config.contact.googleMapsEmbedUrl!=="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3118.475840622538!2d-1.9182375999999997!3d34.6848086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7865a3f73d13df%3A0x11847d761fdd5b53!2sCabinet%20d%E2%80%99avocats%20Benomar!5e1!3m2!1sfr!2sma!4v1798144203610!5m2!1sfr!2sma"||!html.includes(`src="${config.contact.googleMapsEmbedUrl.replace(/&/g,'&amp;')}"`)||!html.includes(`href="${config.contact.googleMapsUrl.replace(/&/g,'&amp;')}"`)||!html.includes(`title="${t.mapTitle}"`)||!html.includes('width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"'))errors.push(`Google Maps link/embed/title: ${lang}`);
   if((html.match(/<iframe\b/g)||[]).length!==1)errors.push(`Google Maps iframe count: ${lang}`);
   if(!html.includes('data-callback-form')||!html.includes(`data-whatsapp-phone="212662079170"`))errors.push(`callback form or recipient: ${lang}`);
-  for(const field of ['name="name"','name="phone"','name="day"','name="slot"','name="consent"'])if(!html.includes(field))errors.push(`callback field ${field}: ${lang}`);
+  for(const field of ['name="name"','name="phone"','name="day"','name="slot"','name="message"','name="consent"'])if(!html.includes(field))errors.push(`callback field ${field}: ${lang}`);
+  for(const text of [t.callbackMessageLabel,t.callbackMessagePlaceholder,t.callbackPrivacyNote])if(!html.includes(text))errors.push(`localized callback message copy: ${lang}`);
   if(/name="(?:reason|details)"|class="whatsapp-link"|href="https:\/\/wa\.me\//.test(html))errors.push(`extra callback fields or direct WhatsApp link remain: ${lang}`);
   if(!html.includes('aria-live="polite"')||!html.includes('role="alert"')||!html.includes(t.appointmentNote))errors.push(`callback accessible state/note: ${lang}`);
   const schema=html.match(/<script type="application\/ld\+json">(.*?)<\/script>/);
@@ -65,7 +66,7 @@ if(new Set(titles).size!==3)errors.push('titles not unique');
 if(new Set(descriptions).size!==3)errors.push('descriptions not unique');
 const practice=JSON.parse(read('data/practice-areas.json'));
 if(practice.length!==33||practice.some(area=>area.published!==false))errors.push('internal practice catalogue exposure');
-if(lawyers[0].areas.fr.length!==6||areaDescriptions.length!==6)errors.push('six communicated areas required');
+if(lawyers[0].areas.fr.length!==6||lawyers[1].areas.fr.length!==2||areaDescriptions.length!==8)errors.push('six Samir areas and two Yousra areas required');
 const sitemap=read('sitemap.xml'),robots=read('robots.txt');
 if((sitemap.match(/<url>/g)||[]).length!==0)errors.push('sitemap should stay empty before publication');
 if(!robots.includes('Disallow: /'))errors.push('robots crawl gate');
@@ -73,6 +74,7 @@ for(const asset of Object.values(config.assets))if(asset&&!fs.existsSync(path.jo
 for(const asset of ['assets/favicon-16.png','assets/favicon-32.png','assets/apple-touch-icon.png','favicon.ico','favicon.svg','404.html','_redirects','serve-local.cjs','generate-favicon.cjs'])if(!fs.existsSync(path.join(root,asset)))errors.push(`missing production file ${asset}`);
 for(const [asset,size]of [['assets/favicon-16.png',16],['assets/favicon-32.png',32],['assets/apple-touch-icon.png',180]]){const png=fs.readFileSync(path.join(root,asset));if(png.toString('hex',0,8)!=='89504e470d0a1a0a'||png.readUInt32BE(16)!==size||png.readUInt32BE(20)!==size)errors.push(`favicon size: ${asset}`)}
 if(config.contact.emailConfirmed!==true||config.contact.callbackFormEnabled!==true)errors.push('latest contact/form configuration not applied');
+if(config.contact.email!=='avocats.benomar@gmail.com')errors.push('confirmed email mismatch');
 if(!config.contact.phoneHref.endsWith('212536704872'))errors.push('official telephone href');
 if(!config.contact.whatsappHref.endsWith('212662079170'))errors.push('official WhatsApp destination');
 if(config.professionalPublicationAuthorized!==false)errors.push('professional publication gate must remain closed');
@@ -80,5 +82,5 @@ if(!read('404.html').includes(`const base='${basePath}'`))errors.push('GitHub Pa
 if(!read('index.html').includes(`url=${basePath}/fr/`))errors.push('root language redirect project base path');
 if(!read('404.template.html').includes('__BASE_PATH__'))errors.push('GitHub Pages 404 source template missing');
 if(!read('_redirects').includes('/* /fr/ 302')||!read('_redirects').includes('/ar/* /ar/ 302'))errors.push('static host language redirects');
-console.log(`One-page HTML: ${langs.length}; sections per page: ${ids.length}; base path: ${basePath||'/'}; accessible areas: 6; callback: enabled (no backend); domain: ${domainConfigured?'configured':'not configured'}; publication authorized: false; errors: ${errors.length}`);
+console.log(`One-page HTML: ${langs.length}; sections per page: ${ids.length}; base path: ${basePath||'/'}; accessible areas: 8 (Samir 6, Yousra 2); callback: enabled (no backend); domain: ${domainConfigured?'configured':'not configured'}; publication authorized: false; errors: ${errors.length}`);
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1}else console.log('Language content, routes, contact, form, map, SEO gate, structured data, images and accessibility checks passed.');

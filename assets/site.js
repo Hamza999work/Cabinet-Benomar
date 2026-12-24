@@ -37,7 +37,7 @@
     if(dayField){const date=new Date();dayField.min=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10)}
     form.addEventListener('submit',event=>{
       event.preventDefault();
-      const data=new FormData(form),name=String(data.get('name')||'').trim(),phone=String(data.get('phone')||'').trim(),day=String(data.get('day')||'').trim(),slot=String(data.get('slot')||'').trim(),consent=data.get('consent')==='on';
+      const data=new FormData(form),name=String(data.get('name')||'').trim(),phone=String(data.get('phone')||'').trim(),day=String(data.get('day')||'').trim(),slot=String(data.get('slot')||'').trim(),messageText=String(data.get('message')||'').trim(),consent=data.get('consent')==='on';
       const phoneDigits=phone.replace(/\D/g,'');
       const error=form.querySelector('[data-form-error]');
       const today=new Date(),todayValue=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -47,7 +47,7 @@
         return;
       }
       error.textContent='';
-      const message=`${form.dataset.messageType}\n${form.dataset.messageName}: ${name}\n${form.dataset.messagePhone}: ${phone}\n${form.dataset.messageDay}: ${day}\n${form.dataset.messageSlot}: ${slot}`;
+      const message=`${form.dataset.messageType}\n${form.dataset.messageName}: ${name}\n${form.dataset.messagePhone}: ${phone}\n${form.dataset.messageDay}: ${day}\n${form.dataset.messageSlot}: ${slot}${messageText?`\n${form.dataset.messageLabel}: ${messageText}`:''}`;
       window.open(`https://wa.me/${form.dataset.whatsappPhone}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
     });
   });

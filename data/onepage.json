@@ -57,6 +57,9 @@
                "whatsappNote":  "Votre demande ne constitue pas une confirmation de rendez-vous.",
                "callbackError":  "Vérifiez les champs et votre consentement avant de continuer.",
                "callbackDay":  "Jour souhaité pour le rappel",
+               "callbackMessageLabel":  "Votre message",
+               "callbackMessagePlaceholder":  "Décrivez brièvement votre demande…",
+               "callbackPrivacyNote":  "Ne transmettez pas de données confidentielles relatives à votre dossier juridique.",
                "callbackConsent":  "J’accepte d’ouvrir WhatsApp avec les informations saisies. Le message ne sera envoyé que si je choisis de l’envoyer dans WhatsApp.",
                "appointmentNote":  "Cette demande de rappel ne confirme pas un rendez-vous.",
                "hoursTitle":  "Horaires du cabinet",
@@ -66,18 +69,18 @@
                "legalTitle":  "Mentions légales",
                "legalParagraphs":  [
                  "Éditeur du site : Cabinet BENOMAR – Avocats, établi Bd Al Mourabitine, Résidence Al Mourabitine, 4ème étage, Oujda, Maroc.",
-                 "Contact : 05 36 70 48 72 · y.benomar@avocatoujda.ma.",
+                 "Contact : 05 36 70 48 72 · avocats.benomar@gmail.com.",
                  "Le site est diffusé sous forme de pages statiques par GitHub Pages. Il ne comporte pas de serveur applicatif ni de base de données exploités par le cabinet.",
                  "Le contenu présente des informations institutionnelles sur le cabinet et ses avocats. Il ne confirme pas un rendez-vous et ne promet aucun résultat juridique."
                ],
                "privacyTitle":  "Confidentialité et données personnelles",
                "privacyParagraphs":  [
-                 "Le responsable présenté pour ce site et le contact relatif aux données est le Cabinet BENOMAR – Avocats, à Oujda. Contact : y.benomar@avocatoujda.ma. Le formulaire sert uniquement à préparer une demande volontaire de rappel.",
+                 "Le responsable présenté pour ce site et le contact relatif aux données est le Cabinet BENOMAR – Avocats, à Oujda. Contact : avocats.benomar@gmail.com. Le formulaire sert uniquement à préparer une demande volontaire de rappel.",
                  "Le nom, le téléphone, le jour souhaité et le créneau sont nécessaires pour préparer la demande. Le motif général et le message complémentaire sont facultatifs. Ne saisissez pas d’informations confidentielles ou sensibles concernant un dossier.",
                  "Le site statique n’envoie pas le formulaire à un serveur du cabinet et ne possède pas de base de données de formulaire. Le bouton WhatsApp ouvre une adresse préremplie contenant votre texte : ces données sont alors communiquées au service WhatsApp/Meta. Elles ne parviennent au cabinet que si vous choisissez d’envoyer le message dans WhatsApp. Consultez les informations de confidentialité de WhatsApp avant utilisation.",
                  "La carte intégrée est fournie par Google et peut contacter Google au chargement de la section Contact. Google traite alors les données techniques de la requête selon ses propres conditions de confidentialité.",
                  "Le site n’utilise pas de dispositif d’analyse d’audience ou de publicité exploité par le cabinet. Cette indication ne décrit pas les journaux techniques que l’hébergeur statique peut traiter.",
-                 "Pour demander l’accès ou la rectification d’informations, ou exercer une opposition selon les règles applicables, contactez le cabinet à y.benomar@avocatoujda.ma. Les données communiquées via WhatsApp restent également soumises aux modalités de traitement et de conservation de WhatsApp/Meta."
+                 "Pour demander l’accès ou la rectification d’informations, ou exercer une opposition selon les règles applicables, contactez le cabinet à avocats.benomar@gmail.com. Les données communiquées via WhatsApp restent également soumises aux modalités de traitement et de conservation de WhatsApp/Meta."
                ],
                "privacyExternal":  "Confidentialité WhatsApp",
                "googlePrivacyExternal":  "Confidentialité Google",
@@ -153,6 +156,9 @@
                "whatsappNote":  "This website does not store the information.",
                "callbackError":  "Check the fields and consent before continuing.",
                "callbackDay":  "Preferred callback day",
+               "callbackMessageLabel":  "Your message",
+               "callbackMessagePlaceholder":  "Briefly describe your request…",
+               "callbackPrivacyNote":  "Please do not share confidential information about your legal matter.",
                "callbackConsent":  "I agree to open WhatsApp with the information entered. The message will be sent only if I choose to send it in WhatsApp.",
                "appointmentNote":  "This is a callback request, not a confirmed appointment.",
                "hoursTitle":  "Office hours",
@@ -162,18 +168,18 @@
                "legalTitle":  "Legal notice",
                "legalParagraphs":  [
                  "Publisher: Cabinet BENOMAR – Avocats, located at Bd Al Mourabitine, Résidence Al Mourabitine, 4th floor, Oujda, Morocco.",
-                 "Contact: 05 36 70 48 72 · y.benomar@avocatoujda.ma.",
+                 "Contact: 05 36 70 48 72 · avocats.benomar@gmail.com.",
                  "The site is delivered as static pages through GitHub Pages. The site has no firm-operated application backend or database.",
                  "The content presents information about the firm and its lawyers. It is general institutional information and does not confirm an appointment or promise a legal outcome."
                ],
                "privacyTitle":  "Privacy and personal data",
                "privacyParagraphs":  [
-                 "The contact details for the site publisher and data contact are Cabinet BENOMAR – Avocats, Oujda, and y.benomar@avocatoujda.ma. The callback form is used only to prepare a voluntary callback request.",
+                 "The contact details for the site publisher and data contact are Cabinet BENOMAR – Avocats, Oujda, and avocats.benomar@gmail.com. The callback form is used only to prepare a voluntary callback request.",
                  "Name, telephone number, preferred day and callback period are required to prepare the request. The general reason and additional message are optional. Please do not enter confidential or sensitive case information in this form.",
                  "The static site does not submit the form to a Cabinet server and has no form database. When you select the WhatsApp button, your device opens WhatsApp with the text in a prefilled link. The data is then handled by WhatsApp/Meta; the message reaches the Cabinet only if you choose to send it in WhatsApp. Review WhatsApp’s privacy information before using it.",
                  "The embedded Google Maps view is supplied by Google and may make a request to Google when the Contact section loads. Google handles that request under its own privacy terms.",
                  "The site does not use a Cabinet analytics or advertising tracker. This does not describe technical request logs that may be handled by the static hosting provider.",
-                 "For requests concerning access to or correction of information, or to raise an objection under applicable data-protection rules, contact the Cabinet at y.benomar@avocatoujda.ma. Data sent through WhatsApp is also subject to WhatsApp/Meta’s handling and retention practices."
+                 "For requests concerning access to or correction of information, or to raise an objection under applicable data-protection rules, contact the Cabinet at avocats.benomar@gmail.com. Data sent through WhatsApp is also subject to WhatsApp/Meta’s handling and retention practices."
                ],
                "privacyExternal":  "WhatsApp privacy information",
                "googlePrivacyExternal":  "Google privacy information",
@@ -211,15 +217,15 @@
                "heroIntro":  "محامون · وجدة، المغرب",
                "cabinetTitle":  "مكتب بنعمر للمحاماة",
                "cabinetParagraphs":  [
-                 "يجمع مكتب بنعمر جيلين من المحامين حول رسالة مهنية واحدة: الأستاذ سمير بنعمر وابنته الأستاذة يسرى بنعمر.",
+                 "يجمع مكتب بنعمر جيلين من المحامين حول رسالة مهنية واحدة: الأستاذ سمير بنعمر وابنته الأستاذة يسرا بنعمر.",
                  "انطلاقاً من تجربة مهنية بدأت سنة 1985، بنى الأستاذ سمير بنعمر مساره في مجالات قانونية متعددة، منها قانون الأعمال والشركات والمنازعات البنكية والقانون المدني.",
-                 "وتضيف الأستاذة يسرى بنعمر إلى هذا المسار تكوينها الجامعي في القانون الخاص وقانون الأعمال، وتجربتها المهنية وصفة محكّمة معتمدة لدى وزارة العدل منذ 2025.",
+                 "وتضيف الأستاذة يسرا بنعمر إلى هذا المسار تكوينها الجامعي في القانون الخاص وقانون الأعمال، وتجربتها المهنية وصفة محكّمة معتمدة لدى وزارة العدل منذ 2025.",
                  "يجمع تعاونهما بين الخبرة المتراكمة عبر السنوات وتكامل النظر في المسائل القانونية المعاصرة.",
                  "يقع مكتب بنعمر في وجدة، ويعتمد مقاربة مهنية تقوم على الدقة القانونية والتفكير والارتباط بقيم مهنة المحاماة."
                ],
                "officeLabel":  "المكتب",
                "meetingLabel":  "قاعة الاجتماعات",
-               "lawyersIntro":  "الأستاذ سمير بنعمر والأستاذة يسرى بنعمر",
+               "lawyersIntro":  "الأستاذ سمير بنعمر والأستاذة يسرا بنعمر",
                "education":  "التكوين",
                "career":  "المسار المهني",
                "areasTitle":  "المجالات التي أعلن عنها مكتب بنعمر",
@@ -249,6 +255,9 @@
                "whatsappNote":  "هذا طلب معاودة اتصال وليس موعداً مؤكداً.",
                "callbackError":  "يرجى التحقق من الحقول والموافقة قبل المتابعة.",
                "callbackDay":  "اليوم المرغوب للاتصال",
+               "callbackMessageLabel":  "رسالتك",
+               "callbackMessagePlaceholder":  "يرجى وصف طلبك بإيجاز…",
+               "callbackPrivacyNote":  "يرجى عدم إرسال معلومات سرية تتعلق بملفك القانوني.",
                "callbackConsent":  "أوافق على فتح واتساب بالمعلومات المدخلة. لن تُرسل الرسالة إلا إذا اخترت إرسالها داخل واتساب.",
                "appointmentNote":  "هذا طلب لمعاودة الاتصال ولا يؤكد موعداً.",
                "hoursTitle":  "أوقات العمل",
@@ -258,18 +267,18 @@
                "legalTitle":  "التنبيه القانوني",
                "legalParagraphs":  [
                  "ناشر الموقع: مكتب بنعمر للمحاماة، شارع المرابطين، إقامة المرابطين، الطابق الرابع، وجدة، المغرب.",
-                 "للتواصل: 05 36 70 48 72 · y.benomar@avocatoujda.ma.",
+                 "للتواصل: 05 36 70 48 72 · avocats.benomar@gmail.com.",
                  "يُنشر الموقع في شكل صفحات ثابتة عبر GitHub Pages، ولا يتضمن خادماً تطبيقياً أو قاعدة بيانات يديرهما المكتب.",
                  "يقدم المحتوى معلومات مؤسساتية عن المكتب ومحاميه. ولا يؤكد موعداً ولا يَعِد بنتيجة قانونية."
                ],
                "privacyTitle":  "الخصوصية والمعطيات الشخصية",
                "privacyParagraphs":  [
-                 "المسؤول المعروض عن الموقع وجهة التواصل بشأن البيانات هو مكتب بنعمر للمحاماة بوجدة. للتواصل: y.benomar@avocatoujda.ma. الغرض من النموذج هو إعداد طلب اختياري لمعاودة الاتصال.",
+                 "المسؤول المعروض عن الموقع وجهة التواصل بشأن البيانات هو مكتب بنعمر للمحاماة بوجدة. للتواصل: avocats.benomar@gmail.com. الغرض من النموذج هو إعداد طلب اختياري لمعاودة الاتصال.",
                  "الاسم ورقم الهاتف واليوم والفترة المفضلة مطلوبة لإعداد الطلب. الموضوع العام والرسالة الإضافية اختياريان. يرجى عدم إدخال معلومات سرية أو حساسة تخص ملفاً.",
                  "لا يرسل الموقع الثابت النموذج إلى خادم تابع للمكتب ولا يتضمن قاعدة بيانات للنماذج. يفتح زر واتساب رابطاً يتضمن نصاً معداً مسبقاً؛ وتُحال البيانات عندئذ إلى خدمة واتساب/Meta. ولا تصل الرسالة إلى المكتب إلا إذا اخترت إرسالها داخل واتساب. يرجى مراجعة معلومات خصوصية واتساب قبل الاستخدام.",
                  "تقدم Google الخريطة المضمنة، وقد تتصل الخدمة بـ Google عند تحميل قسم الاتصال. وتعالج Google البيانات التقنية للطلب وفق شروط الخصوصية الخاصة بها.",
                  "لا يستخدم الموقع أداة تحليل جمهور أو إعلان يديرها المكتب. ولا يشمل ذلك سجلات الطلبات التقنية التي قد يعالجها مزود الاستضافة الثابتة.",
-                 "لطلب الاطلاع على المعلومات أو تصحيحها، أو لممارسة الاعتراض وفق القواعد المعمول بها، يرجى التواصل مع المكتب عبر y.benomar@avocatoujda.ma. وتخضع البيانات المرسلة عبر واتساب كذلك لطرق المعالجة والاحتفاظ لدى واتساب/Meta."
+                 "لطلب الاطلاع على المعلومات أو تصحيحها، أو لممارسة الاعتراض وفق القواعد المعمول بها، يرجى التواصل مع المكتب عبر avocats.benomar@gmail.com. وتخضع البيانات المرسلة عبر واتساب كذلك لطرق المعالجة والاحتفاظ لدى واتساب/Meta."
                ],
                "privacyExternal":  "خصوصية واتساب",
                "googlePrivacyExternal":  "خصوصية Google",
@@ -283,7 +292,7 @@
                "logoAlt":  "شعار بنعمر مع ميزان ذهبي للعدالة",
                "officeAlt":  "مكتب بنعمر للمحاماة في وجدة",
                "samirAlt":  "صورة سمير بنعمر",
-               "yousraAlt":  "صورة يسرى بنعمر",
+               "yousraAlt":  "صورة يسرا بنعمر",
                "meetingMissing":  "صورة قاعة الاجتماعات قيد التوفير",
                "addressValue":  "شارع المرابطين، إقامة المرابطين، الطابق الرابع، وجدة، المغرب",
                "meetingAlt":  "قاعة الاجتماعات في مكتب بنعمر بوجدة"

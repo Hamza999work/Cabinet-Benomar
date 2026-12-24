@@ -43,6 +43,8 @@
 .callback-form>p{max-width:570px;color:var(--muted);font-size:14px}
 .callback-form label{display:grid;gap:8px;margin-top:20px;color:var(--wine);font-size:13px;font-weight:600}
 .callback-form input,.callback-form select{width:100%;min-height:48px;padding:10px 12px;border:1px solid rgba(89,65,50,.38);border-radius:0;background:var(--ivory);color:var(--ink)}
+.callback-form textarea{width:100%;min-height:110px;padding:12px;border:1px solid rgba(89,65,50,.38);border-radius:0;background:var(--ivory);color:var(--ink);font:inherit;resize:vertical}
+.callback-form .callback-sensitive-note{margin:7px 0 12px;font-size:12px;line-height:1.55}
 .callback-form .callback-consent{display:flex;align-items:flex-start;gap:12px;font-weight:400;line-height:1.5}
 .callback-consent input{flex:0 0 20px;width:20px;min-height:20px;margin-top:2px}
 .callback-form button{min-height:48px;margin-top:14px;padding:12px 20px;border:1px solid var(--wine);background:var(--wine);color:var(--ivory);cursor:pointer}
@@ -94,6 +96,8 @@
 .cabinet-section .lead{font-size:clamp(17px,1.35vw,20px);line-height:1.72}
 .cabinet-section .lead:first-child{font-size:clamp(20px,1.7vw,25px)}
 .cabinet-body{margin:0;color:#493a31;font:17px/1.72 var(--sans)}
+.practice-group{margin-top:48px}
+.practice-group h3{margin:0 0 14px;color:var(--wine);font-size:clamp(26px,3vw,38px)}
 .areas-list{border-color:rgba(89,65,50,.3)}
 .areas-list li.area-item{display:block;padding:0;border-bottom:1px solid rgba(89,65,50,.3)}
 .area-item+.area-item{border-top:0}
@@ -105,7 +109,7 @@
 .area-trigger:hover .area-name,.area-trigger:focus-visible .area-name{color:var(--wine)}
 .area-trigger:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
 .area-description{max-height:0;overflow:hidden;opacity:0;transition:max-height .28s ease,opacity .24s ease}
-.area-description.is-open{max-height:180px;opacity:1}
+.area-description.is-open{max-height:640px;opacity:1}
 .area-description p{max-width:780px;margin:0 60px 24px 80px;color:#493a31;font-size:15px;line-height:1.7}
 .whatsapp-link{display:inline-flex;align-items:center;gap:12px;margin-top:34px;padding:14px 18px;border:1px solid var(--wine);color:var(--wine);font-size:13px;letter-spacing:.04em}
 .whatsapp-link:hover{background:var(--wine);color:var(--ivory)}
@@ -159,3 +163,4 @@
 .contact-details .email-link{overflow-wrap:anywhere;color:var(--wine);font:clamp(17px,1.8vw,23px)/1.5 var(--serif)}
 @media(max-width:680px){.section{scroll-margin-top:88px}.callback-form{grid-template-columns:1fr}.callback-form h3,.callback-form>p,.callback-form .callback-consent,.callback-form .form-error,.callback-form>button{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.hero-content{animation:none!important}}
+@media(max-width:680px){.practice-group{margin-top:34px}.practice-group h3{font-size:clamp(25px,7vw,32px)}}

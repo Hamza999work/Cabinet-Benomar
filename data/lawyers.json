@@ -39,26 +39,26 @@
                                       "fr":  [
                                                  "Droit des affaires et des sociétés",
                                                  "Contentieux bancaire",
-                                                 "Droit du travail",
                                                  "Droit administratif",
+                                                 "Droit pénal",
                                                  "Droit civil",
-                                                 "Droit de la famille et des successions"
+                                                 "Droit immobilier et foncier"
                                              ],
                                       "en":  [
                                                  "Business and company law",
                                                  "Banking litigation",
-                                                 "Employment law",
                                                  "Administrative law",
+                                                 "Criminal law",
                                                  "Civil law",
-                                                 "Family and succession law"
+                                                 "Real estate and land law"
                                              ],
                                       "ar":  [
                                                  "قانون الأعمال والشركات",
                                                  "المنازعات البنكية",
-                                                 "قانون الشغل",
                                                  "القانون الإداري",
+                                                 "القانون الجنائي",
                                                  "القانون المدني",
-                                                 "قانون الأسرة والإرث"
+                                                 "القانون العقاري والأراضي"
                                              ]
                                   }
                     },
@@ -104,15 +104,9 @@
                                               ]
                                    },
                         "areas":  {
-                                      "fr":  [
-
-                                             ],
-                                      "en":  [
-
-                                             ],
-                                      "ar":  [
-
-                                             ]
+                                      "fr": ["Droit du travail", "Droit de la famille et des successions"],
+                                      "en": ["Employment law", "Family and succession law"],
+                                      "ar": ["قانون الشغل", "قانون الأسرة والإرث"]
                                   }
                     }
                 ]
