@@ -102,22 +102,25 @@
                                    },
                         "areas":  {
                                       "fr":  [
-                                                 "Droit du travail",
-                                                 "Droit de la famille et des successions",
                                                  "Contentieux bancaire",
-                                                 "Droit pénal"
+                                                 "Droit des affaires",
+                                                 "Droit civil",
+                                                 "Droit du travail",
+                                                 "Droit de la famille et des successions"
                                              ],
                                       "en":  [
-                                                 "Employment law",
-                                                 "Family and succession law",
                                                  "Banking litigation",
-                                                 "Criminal law"
+                                                 "Business law",
+                                                 "Civil law",
+                                                 "Employment law",
+                                                 "Family and succession law"
                                              ],
                                       "ar":  [
-                                                 "قانون الشغل",
-                                                 "قانون الأسرة والإرث",
                                                  "المنازعات البنكية",
-                                                 "القانون الجنائي"
+                                                 "قانون الأعمال",
+                                                 "القانون المدني",
+                                                 "قانون الشغل",
+                                                 "قانون الأسرة والإرث"
                                              ]
                                   }
                     }

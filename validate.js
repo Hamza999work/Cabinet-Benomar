@@ -41,6 +41,10 @@ for(const lang of langs){
   for(const member of members){if(!html.includes(member.name)||!html.includes(`${t.since} ${member.since}`))errors.push(`team content ${member.name}: ${lang}`)}
   for(const lawyer of lawyers){if(!html.includes(lawyer.portrait))errors.push(`portrait ${lawyer.id}: ${lang}`);if(lawyer.id==='samir-benomar'&&!html.includes(lang==='fr'?'Maître Samir Benomar':lang==='en'?'Lawyer Samir Benomar':'الأستاذ Samir Benomar'))errors.push(`professional title Samir: ${lang}`)}
   for(const lawyer of lawyers)for(const title of lawyer.areas[lang])if(!html.includes(title))errors.push(`lawyer profile area ${title}: ${lang}`);
+  const yousraArticle=html.match(/<article class="lawyer reverse" id="yousra-benomar">([\s\S]*?)<\/article>/)?.[1]||'';
+  const yousraAreaList=yousraArticle.match(/<div class="lawyer-areas">([\s\S]*?)<\/div>/)?.[1]||'';
+  const yousraPositions=lawyers[1].areas[lang].map(title=>yousraAreaList.indexOf(title));
+  if(yousraPositions.some(position=>position<0)||yousraPositions.some((position,index)=>index>0&&position<=yousraPositions[index-1]))errors.push(`Yousra profile areas/order: ${lang}`);
   if((html.match(/class="area-trigger"/g)||[]).length!==7||!html.includes('aria-expanded="false"'))errors.push(`seven accessible common area accordions: ${lang}`);
   if(/class="office-(?:main|secondary)"[^>]*>[\s\S]*?<figcaption>/i.test(html))errors.push(`office photo captions remain: ${lang}`);
   if(html.includes('Le bureau')||html.includes('La salle de réunion')||html.includes('The office')||html.includes('The meeting room'))errors.push(`office photo subtitle copy remains: ${lang}`);
@@ -69,7 +73,8 @@ if(new Set(titles).size!==3)errors.push('titles not unique');
 if(new Set(descriptions).size!==3)errors.push('descriptions not unique');
 const practice=JSON.parse(read('data/practice-areas.json'));
 if(practice.length!==33||practice.some(area=>area.published!==false))errors.push('internal practice catalogue exposure');
-if(lawyers[0].areas.fr.length!==5||lawyers[1].areas.fr.length!==4||areaDescriptions.length!==7)errors.push('five Samir areas and four Yousra areas required');
+const yousraExpected={fr:['Contentieux bancaire','Droit des affaires','Droit civil','Droit du travail','Droit de la famille et des successions'],en:['Banking litigation','Business law','Civil law','Employment law','Family and succession law'],ar:['المنازعات البنكية','قانون الأعمال','القانون المدني','قانون الشغل','قانون الأسرة والإرث']};
+if(lawyers[0].areas.fr.length!==5||langs.some(lang=>JSON.stringify(lawyers[1].areas[lang])!==JSON.stringify(yousraExpected[lang]))||areaDescriptions.length!==7)errors.push('Samir profile or exact Yousra area list/order mismatch');
 if(lawyers[0].portrait!=='/assets/samir-benomar.webp'||lawyers[1].portrait!=='/assets/yousra-benomar.webp'||!read('assets/site.css').includes('.lawyer.reverse .portrait img{width:90%;height:auto;margin-inline:auto;object-fit:contain}'))errors.push('portrait display-only adjustment/source preservation');
 if(/"(?:officeLabel|meetingLabel)"\s*:/.test(read('data/onepage.json')))errors.push('removed office photo subtitle copy remains in source');
 const sitemap=read('sitemap.xml'),robots=read('robots.txt');
@@ -87,5 +92,5 @@ if(!read('404.html').includes(`const base='${basePath}'`))errors.push('GitHub Pa
 if(!read('index.html').includes(`url=${basePath}/fr/`))errors.push('root language redirect project base path');
 if(!read('404.template.html').includes('__BASE_PATH__'))errors.push('GitHub Pages 404 source template missing');
 if(!read('_redirects').includes('/* /fr/ 302')||!read('_redirects').includes('/ar/* /ar/ 302'))errors.push('static host language redirects');
-console.log(`One-page HTML: ${langs.length}; sections per page: ${ids.length}; base path: ${basePath||'/'}; common areas: ${areaDescriptions.length}; lawyer profile areas: Samir 5, Yousra 4; callback: enabled (no backend); domain: ${domainConfigured?'configured':'not configured'}; publication authorized: false; errors: ${errors.length}`);
+console.log(`One-page HTML: ${langs.length}; sections per page: ${ids.length}; base path: ${basePath||'/'}; common areas: ${areaDescriptions.length}; lawyer profile areas: Samir 5, Yousra ${lawyers[1].areas.fr.length}; callback: enabled (no backend); domain: ${domainConfigured?'configured':'not configured'}; publication authorized: false; errors: ${errors.length}`);
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1}else console.log('Language content, routes, contact, form, map, SEO gate, structured data, images and accessibility checks passed.');
