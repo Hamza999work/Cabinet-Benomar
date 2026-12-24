@@ -1,10 +1,72 @@
 [
-  {"id":"business","title":{"fr":"Droit des affaires et des sociétés","en":"Business and company law","ar":"قانون الأعمال والشركات"},"fr":"Constitution, restructuration, cession, dissolution et radiation de sociétés, contrats commerciaux, sauvegarde, redressement et liquidation judiciaires, recouvrement de créances et contentieux commercial.","en":"Company formation, restructuring, transfer, dissolution and deregistration; commercial contracts; safeguard, judicial reorganization and liquidation proceedings; debt recovery and commercial litigation.","ar":"تأسيس الشركات وإعادة هيكلتها والتفويت فيها وحلها والتشطيب عليها، والعقود التجارية، ومسطرة الإنقاذ والتسوية والتصفية القضائية، واستيفاء الديون والمنازعات التجارية."},
-  {"id":"banking","title":{"fr":"Contentieux bancaire","en":"Banking litigation","ar":"المنازعات البنكية"},"fr":"Litiges bancaires, contrats de financement, garanties et sûretés, recouvrement de créances et procédures d’exécution.","en":"Banking disputes, financing contracts, guarantees and security interests, debt recovery and enforcement proceedings.","ar":"المنازعات البنكية، وعقود التمويل، والضمانات والكفالات، واستيفاء الديون وإجراءات التنفيذ."},
-  {"id":"administrative","title":{"fr":"Droit administratif","en":"Administrative law","ar":"القانون الإداري"},"fr":"Recours administratifs, marchés publics, contentieux fiscal et responsabilité administrative.","en":"Administrative appeals, public procurement, tax litigation and administrative liability.","ar":"الطعون الإدارية، والصفقات العمومية، والمنازعات الضريبية، والمسؤولية الإدارية."},
-  {"id":"criminal","title":{"fr":"Droit pénal","en":"Criminal law","ar":"القانون الجنائي"},"fr":"Assistance et défense des prévenus, accusés et victimes, contentieux correctionnel et criminel et droit pénal des affaires.","en":"Assistance and defence of defendants, accused persons and victims, misdemeanour and criminal proceedings, and business criminal law.","ar":"مؤازرة والدفاع عن المشتبه فيهم والمتهمين والضحايا، والمنازعات الجنحية والجنايات، والقانون الجنائي للأعمال."},
-  {"id":"civil","title":{"fr":"Droit civil","en":"Civil law","ar":"القانون المدني"},"fr":"Contrats et obligations, responsabilité civile, litiges locatifs et indemnisation des préjudices.","en":"Contracts and obligations, civil liability, tenancy disputes and compensation for loss.","ar":"العقود والالتزامات، والمسؤولية المدنية، ومنازعات الكراء، والتعويض عن الأضرار."},
-  {"id":"real-estate","title":{"fr":"Droit immobilier et foncier","en":"Real estate and land law","ar":"القانون العقاري والأراضي"},"fr":"Immatriculation foncière, droits réels, indivision, partage judiciaire, copropriété, inscriptions et radiations foncières, expropriation et contentieux immobilier.","en":"Land registration, rights in rem, undivided ownership, judicial partition, co-ownership, land registrations and cancellations, expropriation and real estate litigation.","ar":"التحفيظ العقاري، والحقوق العينية، والملكية على الشياع، والقسمة القضائية، والملكية المشتركة، والتقييدات والتشطيبات العقارية، ونزع الملكية، والمنازعات العقارية."},
-  {"id":"employment","title":{"fr":"Droit du travail","en":"Employment law","ar":"قانون الشغل"},"fr":"Contrats de travail, licenciements, conflits individuels et collectifs et contentieux social.","en":"Employment contracts, dismissals, individual and collective disputes, and employment litigation.","ar":"عقود الشغل، والفصل، والنزاعات الفردية والجماعية، والمنازعات الاجتماعية."},
-  {"id":"family","title":{"fr":"Droit de la famille et des successions","en":"Family and succession law","ar":"قانون الأسرة والإرث"},"fr":"Mariage, divorce, garde des enfants, pensions alimentaires, partage des biens et successions nationales et internationales.","en":"Marriage, divorce, child custody, maintenance, division of assets, and domestic and international succession.","ar":"الزواج، والطلاق، وحضانة الأطفال، والنفقة، وتقسيم الأموال، والتركات الوطنية والدولية."}
+    {
+        "id":  "business",
+        "title":  {
+                      "fr":  "Droit des affaires et des sociétés",
+                      "en":  "Business and company law",
+                      "ar":  "قانون الأعمال والشركات"
+                  },
+        "fr":  "Constitution, restructuration, cession, dissolution et radiation de sociétés, contrats commerciaux, sauvegarde, redressement et liquidation judiciaires, recouvrement de créances et contentieux commercial.",
+        "en":  "Company formation, restructuring, transfer, dissolution and deregistration; commercial contracts; safeguard, judicial reorganization and liquidation proceedings; debt recovery and commercial litigation.",
+        "ar":  "تأسيس الشركات وإعادة هيكلتها والتفويت فيها وحلها والتشطيب عليها، والعقود التجارية، ومسطرة الإنقاذ والتسوية والتصفية القضائية، واستيفاء الديون والمنازعات التجارية."
+    },
+    {
+        "id":  "civil-land",
+        "title":  {
+                      "fr":  "Droit civil et foncier",
+                      "en":  "Civil and land law",
+                      "ar":  "القانون المدني والعقاري"
+                  },
+        "fr":  "Contrats et obligations, responsabilité civile, litiges locatifs et indemnisation des préjudices. Immatriculation foncière, droits réels, indivision, partage judiciaire, copropriété, inscriptions et radiations foncières, expropriation et contentieux immobilier.",
+        "en":  "Contracts and obligations, civil liability, tenancy disputes and compensation for loss. Land registration, rights in rem, undivided ownership, judicial partition, co-ownership, land registrations and cancellations, expropriation and real estate litigation.",
+        "ar":  "العقود والالتزامات، والمسؤولية المدنية، ومنازعات الكراء، والتعويض عن الأضرار. التحفيظ العقاري، والحقوق العينية، والملكية على الشياع، والقسمة القضائية، والملكية المشتركة، والتقييدات والتشطيبات العقارية، ونزع الملكية، والمنازعات العقارية."
+    },
+    {
+        "id":  "banking",
+        "title":  {
+                      "fr":  "Contentieux bancaire",
+                      "en":  "Banking litigation",
+                      "ar":  "المنازعات البنكية"
+                  },
+        "fr":  "Litiges bancaires, contrats de financement, garanties et sûretés, recouvrement de créances et procédures d’exécution.",
+        "en":  "Banking disputes, financing contracts, guarantees and security interests, debt recovery and enforcement proceedings.",
+        "ar":  "المنازعات البنكية، وعقود التمويل، والضمانات والكفالات، واستيفاء الديون وإجراءات التنفيذ."
+    },
+    {
+        "id":  "administrative",
+        "title":  {
+                      "fr":  "Droit administratif",
+                      "en":  "Administrative law",
+                      "ar":  "القانون الإداري"
+                  },
+        "fr":  "Recours administratifs, marchés publics, contentieux fiscal et responsabilité administrative.",
+        "en":  "Administrative appeals, public procurement, tax litigation and administrative liability.",
+        "ar":  "الطعون الإدارية، والصفقات العمومية، والمنازعات الضريبية، والمسؤولية الإدارية."
+    },
+    {
+        "id":  "criminal",
+        "title":  {
+                      "fr":  "Droit pénal",
+                      "en":  "Criminal law",
+                      "ar":  "القانون الجنائي"
+                  },
+        "fr":  "Assistance et défense des prévenus, accusés et victimes, contentieux correctionnel et criminel et droit pénal des affaires.",
+        "en":  "Assistance and defence of defendants, accused persons and victims, misdemeanour and criminal proceedings, and business criminal law.",
+        "ar":  "مؤازرة والدفاع عن المشتبه فيهم والمتهمين والضحايا، والمنازعات الجنحية والجنايات، والقانون الجنائي للأعمال."
+    }
+    ,
+    {
+        "id": "employment",
+        "title": {"fr": "Droit du travail", "en": "Employment law", "ar": "قانون الشغل"},
+        "fr": "Contrats de travail, licenciements, conflits individuels et collectifs et contentieux social.",
+        "en": "Employment contracts, dismissals, individual and collective disputes, and employment litigation.",
+        "ar": "عقود الشغل، والفصل، والنزاعات الفردية والجماعية، والمنازعات الاجتماعية."
+    },
+    {
+        "id": "family",
+        "title": {"fr": "Droit de la famille et des successions", "en": "Family and succession law", "ar": "قانون الأسرة والإرث"},
+        "fr": "Mariage, divorce, garde des enfants, pensions alimentaires, partage des biens et successions nationales et internationales.",
+        "en": "Marriage, divorce, child custody, maintenance, division of assets, and domestic and international succession.",
+        "ar": "الزواج، والطلاق، وحضانة الأطفال، والنفقة، وتقسيم الأموال، والتركات الوطنية والدولية."
+    }
 ]

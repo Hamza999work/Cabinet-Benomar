@@ -164,3 +164,4 @@
 @media(max-width:680px){.section{scroll-margin-top:88px}.callback-form{grid-template-columns:1fr}.callback-form h3,.callback-form>p,.callback-form .callback-consent,.callback-form .form-error,.callback-form>button{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.hero-content{animation:none!important}}
 @media(max-width:680px){.practice-group{margin-top:34px}.practice-group h3{font-size:clamp(25px,7vw,32px)}}
+.lawyer.reverse .portrait img{width:90%;height:auto;margin-inline:auto;object-fit:contain}

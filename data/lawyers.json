@@ -1,4 +1,4 @@
-﻿{
+{
     "lawyers":  [
                     {
                         "id":  "samir-benomar",
@@ -38,27 +38,24 @@
                         "areas":  {
                                       "fr":  [
                                                  "Droit des affaires et des sociétés",
+                                                 "Droit civil et foncier",
                                                  "Contentieux bancaire",
                                                  "Droit administratif",
-                                                 "Droit pénal",
-                                                 "Droit civil",
-                                                 "Droit immobilier et foncier"
+                                                 "Droit pénal"
                                              ],
                                       "en":  [
                                                  "Business and company law",
+                                                 "Civil and land law",
                                                  "Banking litigation",
                                                  "Administrative law",
-                                                 "Criminal law",
-                                                 "Civil law",
-                                                 "Real estate and land law"
+                                                 "Criminal law"
                                              ],
                                       "ar":  [
                                                  "قانون الأعمال والشركات",
+                                                 "القانون المدني والعقاري",
                                                  "المنازعات البنكية",
                                                  "القانون الإداري",
-                                                 "القانون الجنائي",
-                                                 "القانون المدني",
-                                                 "القانون العقاري والأراضي"
+                                                 "القانون الجنائي"
                                              ]
                                   }
                     },
@@ -104,9 +101,24 @@
                                               ]
                                    },
                         "areas":  {
-                                      "fr": ["Droit du travail", "Droit de la famille et des successions"],
-                                      "en": ["Employment law", "Family and succession law"],
-                                      "ar": ["قانون الشغل", "قانون الأسرة والإرث"]
+                                      "fr":  [
+                                                 "Droit du travail",
+                                                 "Droit de la famille et des successions",
+                                                 "Contentieux bancaire",
+                                                 "Droit pénal"
+                                             ],
+                                      "en":  [
+                                                 "Employment law",
+                                                 "Family and succession law",
+                                                 "Banking litigation",
+                                                 "Criminal law"
+                                             ],
+                                      "ar":  [
+                                                 "قانون الشغل",
+                                                 "قانون الأسرة والإرث",
+                                                 "المنازعات البنكية",
+                                                 "القانون الجنائي"
+                                             ]
                                   }
                     }
                 ]

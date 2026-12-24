@@ -1,4 +1,4 @@
-﻿{
+{
     "fr":  {
                "lang":  "fr",
                "dir":  "ltr",
@@ -25,8 +25,6 @@
                  "Leur collaboration associe l'expérience acquise au fil des années à un regard complémentaire sur les questions juridiques contemporaines.",
                  "Implanté à Oujda, le Cabinet BENOMAR s'inscrit dans une approche professionnelle fondée sur la rigueur juridique, la réflexion et l'attachement aux valeurs de la profession d'avocat."
                ],
-               "officeLabel":  "Le bureau",
-               "meetingLabel":  "La salle de réunion",
                "lawyersIntro":  "Maître Samir Benomar et Maître Yousra Benomar",
                "education":  "Formation",
                "career":  "Parcours professionnel",
@@ -124,8 +122,6 @@
                  "Their collaboration combines experience developed over the years with complementary perspectives on contemporary legal matters.",
                  "Based in Oujda, Cabinet BENOMAR follows a professional approach grounded in legal rigour, reflection and respect for the values of the legal profession."
                ],
-               "officeLabel":  "The office",
-               "meetingLabel":  "The meeting room",
                "lawyersIntro":  "Lawyer Samir Benomar and Lawyer Yousra Benomar",
                "education":  "Education",
                "career":  "Professional career",
@@ -223,8 +219,6 @@
                  "يجمع تعاونهما بين الخبرة المتراكمة عبر السنوات وتكامل النظر في المسائل القانونية المعاصرة.",
                  "يقع مكتب بنعمر في وجدة، ويعتمد مقاربة مهنية تقوم على الدقة القانونية والتفكير والارتباط بقيم مهنة المحاماة."
                ],
-               "officeLabel":  "المكتب",
-               "meetingLabel":  "قاعة الاجتماعات",
                "lawyersIntro":  "الأستاذ سمير بنعمر والأستاذة يسرا بنعمر",
                "education":  "التكوين",
                "career":  "المسار المهني",

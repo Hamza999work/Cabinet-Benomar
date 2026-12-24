@@ -37,23 +37,13 @@ function render(lang) {
     const displayName = lang === 'ar' && lawyer.id === 'yousra-benomar' ? 'يسرا بنعمر' : lawyer.name;
     const details = `<div class="lawyer-copy"><p class="eyebrow">${esc(lawyer.title[lang])}</p><h3>${esc(lawyer.name)}</h3><div class="detail-columns"><div><h4>${esc(t.education)}</h4>${list(lawyer.education[lang])}</div><div><h4>${esc(t.career)}</h4>${list(lawyer.career[lang])}</div></div>${lawyer.areas[lang].length ? `<div class="lawyer-areas"><h4>${esc(t.areas)}</h4>${list(lawyer.areas[lang])}</div>` : ''}</div>`;
     const portraitSet = i ? `${sitePath('/assets/yousra-benomar-720.webp')} 720w, ${sitePath('/assets/yousra-benomar.webp')} 996w` : `${sitePath('/assets/samir-benomar-720.webp')} 720w, ${sitePath('/assets/samir-benomar.webp')} 1312w`;
-    const portrait = `<figure class="portrait">${image(lawyer.portrait, t[lawyer.altKey], i ? 996 : 1312, i ? 1254 : 1199, `srcset="${portraitSet}" sizes="(max-width: 680px) 86vw, (max-width: 1000px) 35vw, 34vw" loading="lazy" decoding="async"`)}<figcaption>${esc(lang==='fr'?`Maître ${lawyer.name}`:lang==='en'?`Lawyer ${lawyer.name}`:`${lawyer.id==='yousra-benomar'?'الأستاذة':'الأستاذ'} ${displayName}`)}</figcaption></figure>`;
+    const portrait = `<figure class="portrait">${image(lawyer.portrait, t[lawyer.altKey], i ? 996 : 1312, i ? 1254 : 1199, `srcset="${portraitSet}" sizes="(max-width: 680px) 86vw, (max-width: 1000px) 35vw, 34vw" loading="lazy" decoding="async"`)}</figure>`;
     const professionalName = lang === 'fr' ? `Maître ${lawyer.name}` : lang === 'en' ? `Lawyer ${lawyer.name}` : `${lawyer.id==='yousra-benomar'?'الأستاذة':'الأستاذ'} ${displayName}`;
     const titledDetails = details.replace(`<h3>${esc(lawyer.name)}</h3>`, `<h3>${esc(professionalName)}</h3>`);
     return `<article class="${align}" id="${esc(lawyer.id)}">${portrait}${titledDetails}</article>`;
   }).join('');
   const teamRows = members.map((member, i) => `<li class="team-row"><span class="team-index">0${i + 1}</span><h3>${esc(member.name)}</h3><div class="team-role"><p>${esc(member.role[lang])}</p><span>${esc(t.since)} ${esc(String(member.since))}</span></div></li>`).join('');
-  let areaIndex = 0;
-  const areaGroups = lawyers.map(lawyer => {
-    const title = lang === 'fr' ? `Maître ${lawyer.name}` : lang === 'en' ? `Lawyer ${lawyer.name}` : lawyer.id === 'yousra-benomar' ? 'الأستاذة يسرا بنعمر' : 'الأستاذ سمير بنعمر';
-    const rows = lawyer.areas[lang].map(area => {
-      const description = areaDescriptions.find(entry => entry.title[lang] === area);
-      if (!description) throw new Error(`Missing ${lang} description for ${area}`);
-      const id = ++areaIndex;
-      return `<li class="area-item"><button class="area-trigger" type="button" aria-expanded="false" aria-controls="area-description-${id}"><span class="area-index">${String(id).padStart(2,'0')}</span><span class="area-name">${esc(area)}</span><span class="area-arrow" aria-hidden="true">→</span></button><div class="area-description" id="area-description-${id}" hidden><p>${esc(description[lang])}</p></div></li>`;
-    }).join('');
-    return `<div class="practice-group"><h3>${esc(title)}</h3><ol class="areas-list">${rows}</ol></div>`;
-  }).join('');
+  const areaGroups = `<ol class="areas-list">${areaDescriptions.map((description,index) => `<li class="area-item"><button class="area-trigger" type="button" aria-expanded="false" aria-controls="area-description-${index+1}"><span class="area-index">${String(index+1).padStart(2,'0')}</span><span class="area-name">${esc(description.title[lang])}</span><span class="area-arrow" aria-hidden="true">→</span></button><div class="area-description" id="area-description-${index+1}" hidden><p>${esc(description[lang])}</p></div></li>`).join('')}</ol>`;
   const officeSet = `${sitePath('/assets/cabinet-bureau-640.webp')} 640w, ${sitePath('/assets/cabinet-bureau.webp')} 1198w`;
   const officeHero = image(config.assets.office, t.officeAlt, 1198, 1600, `class="hero-photo" srcset="${officeSet}" sizes="100vw" fetchpriority="high" decoding="async"`);
   const cabinetOffice = image(config.assets.office, t.officeAlt, 1198, 1600, `class="office-photo" srcset="${officeSet}" sizes="(max-width: 680px) 86vw, 65vw" loading="lazy" decoding="async"`);
@@ -127,7 +117,7 @@ function render(lang) {
     <section class="section cabinet-section" id="cabinet" aria-labelledby="cabinet-title">
       <div class="section-top"><span class="section-number">01</span><p class="eyebrow">${esc(t.brand)}</p></div>
       <div class="editorial-grid"><div class="editorial-heading"><h2 id="cabinet-title">${esc(t.cabinetTitle)}</h2><span class="brass-rule"></span></div><div class="editorial-copy">${t.cabinetParagraphs.map((paragraph,i)=>`<p class="${i===0?'lead':'cabinet-body'}">${esc(paragraph)}</p>`).join('')}<p class="location-line">${esc(t.place)}</p></div></div>
-      <div class="office-composition"><figure class="office-main">${cabinetOffice}<figcaption>${esc(t.officeLabel)}</figcaption></figure><figure class="office-secondary">${meeting}<figcaption>${esc(t.meetingLabel)}</figcaption></figure></div>
+      <div class="office-composition"><figure class="office-main">${cabinetOffice}</figure><figure class="office-secondary">${meeting}</figure></div>
     </section>
     <section class="section lawyers-section" id="avocats" aria-labelledby="lawyers-title">
       <div class="section-top"><span class="section-number">02</span><p class="eyebrow">${esc(t.lawyersIntro)}</p></div><h2 id="lawyers-title">${esc(t.lawyers)}</h2>${lawyerBlocks}
