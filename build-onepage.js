@@ -75,6 +75,7 @@ function render(lang) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#591C2B">
+  <style>.site-preloader{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:18px;background:#F6F0E8;opacity:1;visibility:visible;transition:opacity .32s ease,visibility .32s ease}.site-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}.site-preloader-logo{display:block;width:230px;height:86px;object-fit:cover}.site-preloader-indicator{width:76px;height:1px;overflow:hidden;background:rgba(89,28,43,.18)}.site-preloader-indicator::after{content:"";display:block;width:42%;height:100%;background:#591C2B;animation:site-preloader-progress 1.1s ease-in-out infinite}@keyframes site-preloader-progress{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}@media(prefers-reduced-motion:reduce){.site-preloader{transition:none}.site-preloader-indicator::after{animation:none;transform:translateX(70%)}}</style>
   <meta name="robots" content="${publicationAuthorized ? 'index,follow' : 'noindex,nofollow'}">
   <title>${esc(t.homeTitle)}</title>
   <meta name="description" content="${esc(t.description)}">
@@ -98,7 +99,9 @@ function render(lang) {
   <link rel="stylesheet" href="${sitePath('/assets/site.css')}">
   <script type="application/ld+json">${structuredData}</script>
 </head>
-<body>
+<body aria-busy="true">
+  <div class="site-preloader" data-site-preloader role="status" aria-live="polite" aria-label="${esc(t.loadingLabel)}"><img class="site-preloader-logo" src="${sitePath(config.assets.logo)}" alt="${esc(t.brand)}" width="230" height="86" fetchpriority="high"><span class="site-preloader-indicator" aria-hidden="true"></span></div>
+  <script>(()=>{const screen=document.querySelector('[data-site-preloader]');if(!screen)return;let finished=false;const finish=()=>{if(finished)return;finished=true;screen.classList.add('is-hidden');document.body.setAttribute('aria-busy','false');window.setTimeout(()=>screen.remove(),380)};const images=Promise.all([...document.querySelectorAll('.hero-photo,.site-preloader-logo')].map(image=>image.decode().catch(()=>{})));const fonts=document.fonts?.ready||Promise.resolve();const loaded=document.readyState==='complete'?Promise.resolve():new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));Promise.race([Promise.all([images,fonts,loaded]),new Promise(resolve=>window.setTimeout(resolve,4500))]).then(finish);window.setTimeout(finish,5000)})()</script>
   <header class="site-header" data-site-header>
     <a class="logo-frame" href="#accueil" aria-label="${esc(t.brand)}">${logoHeader}</a>
     <button class="menu-toggle" type="button" aria-label="${esc(t.menu)}" data-open-label="${esc(t.menu)}" data-close-label="${esc(t.closeMenu)}" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>

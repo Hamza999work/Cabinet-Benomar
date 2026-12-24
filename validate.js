@@ -33,6 +33,9 @@ for(const lang of langs){
   for(const other of langs)if(!html.includes(`data-language="${other}"`))errors.push(`language option ${other}: ${lang}`);
   if(!html.includes('data-lang-toggle')||!html.includes('aria-haspopup="listbox"')||!html.includes('aria-expanded="false"'))errors.push(`language picker accessibility: ${lang}`);
   if(!html.includes('class="site-header" data-site-header')||!read('assets/site.js').includes('is-scrolled'))errors.push(`scroll header: ${lang}`);
+  if(!html.includes('<body aria-busy="true">')||!html.includes(`role="status" aria-live="polite" aria-label="${t.loadingLabel}"`)||!html.includes(`src="${basePath}${config.assets.logo}"`))errors.push(`accessible preloader markup: ${lang}`);
+  if(html.indexOf('<style>.site-preloader')>html.indexOf('<link rel="stylesheet"'))errors.push(`preloader critical style must precede external CSS: ${lang}`);
+  if(!html.includes('image.decode().catch(()=>{})')||!html.includes('document.fonts?.ready')||!html.includes('4500')||!html.includes('5000'))errors.push(`preloader resource/error timeout handling: ${lang}`);
   if(!html.includes('aria-controls="primary-navigation"'))errors.push(`mobile menu controls: ${lang}`);
   if(/mentions-legales|confidentialite|legal-section|privacy-section/i.test(html))errors.push(`removed legal/privacy sections remain: ${lang}`);
   for(const member of members){if(!html.includes(member.name)||!html.includes(`${t.since} ${member.since}`))errors.push(`team content ${member.name}: ${lang}`)}
